@@ -50,7 +50,7 @@ The plan's test map says `Tier: small` (`get-ready-to-code`). Medium and large r
 - **Proof list:** one id per changed behaviour, its After the command output or the one capture. A touched journey whose surface did not change is no id.
 - **Receipt:** run the gate command as `factory receipt run --suite full -- <gate command>`. The guard reads the suite name, tree and result only, and its replies say "full suite": read that as the gate command. Gate C and the step-8 reviewer compare the receipt's `cmd` with the test map's gate command, at every tier.
 - **Bump:** say it in the next block, rewrite the test map's gate command to the higher tier's, and run that tier's rules on the final head. The step-8 reviewer's first handback carries the audit, before the final run starts, so the one receipt is the higher tier's. A bump after that receipt needs a new final tree (a fix commit), never a second run on the same tree; with nothing to fix, set `Waiting: owner:`.
-- **Audit:** the step-8 reviewer derives the tier again on the PR diff with its own commands (`get-ready-to-code`) and compares it with the plan's tier and the receipt. Any difference is a finding and the run takes the higher tier, at least medium. A reviewer who thinks a medium run is small writes a note, never a lower tier.
+- **Audit:** the step-8 reviewer derives the tier again on the PR diff with its own commands (`get-ready-to-code`) judges any changed guard test (same property still asserted?) and compares it with the plan's tier and the receipt. Any difference is a finding and the run takes the higher tier, at least medium. A reviewer who thinks a medium run is small writes a note, never a lower tier.
 
 ## Live guard
 
