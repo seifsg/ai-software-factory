@@ -49,8 +49,19 @@ The plan's test map says `Tier: small` (`get-ready-to-code`). Medium and large r
 - **Step 6 review:** no lens analysts. The step-8 reviewer covers the diff, its consumers and every lens that applies; its brief names the test map's guard areas.
 - **Proof list:** one id per changed behaviour, its After the command output or the one capture. A touched journey whose surface did not change is no id.
 - **Receipt:** run the gate command as `factory receipt run --suite full -- <gate command>`. The guard reads the suite name, tree and result only, and its replies say "full suite": read that as the gate command. Gate C and the step-8 reviewer compare the receipt's `cmd` with the test map's gate command, at every tier.
+- **Review rounds:** one round plus one delta check of its fix-set. A delta finding below HIGH goes to the follow-ups ticket with its reason; HIGH or worse keeps the loop open as `deep-review` says.
 - **Bump:** say it in the next block, rewrite the test map's gate command to the higher tier's, and run that tier's rules on the final head. The step-8 reviewer's first handback carries the audit, before the final run starts, so the one receipt is the higher tier's. A bump after that receipt needs a new final tree (a fix commit), never a second run on the same tree; with nothing to fix, set `Waiting: owner:`.
 - **Audit:** the step-8 reviewer derives the tier again on the PR diff with its own commands (`get-ready-to-code`), judges any changed guard test (the same property over every input?), and compares it with the plan's tier and the receipt. Any difference is a finding and the run takes the higher tier, at least medium. A reviewer who thinks a medium run is small writes a note, never a lower tier.
+
+## Gate failure
+
+A gate step fails on the final candidate. Never record a failed step as passed.
+
+1. Rerun only the failing test alone (the project's single-test form), twice for a timing, CPU or memory budget assertion.
+2. It fails alone: a real failure. Fix it; the fix is a new tree and the gate runs from step 1.
+3. A budget assertion passes alone twice and the tree is unchanged: a flake. Resume the gate from the failed step with the project's resume form; steps before it keep their PASS, the failed step reruns whole and must pass.
+4. Any other test that passes alone is not a flake: a real failure of unknown cause, handled by the second-failure rule.
+5. After a flake, record `FLAKE <test> <value> vs <limit>, alone <values>` in the Verify block and file a ticket for the test in the owner's tracker. Write the receipt with `factory receipt write --cmd "<gate command> (resumed --from <n>)" --exit 0 --log <log>`: it counts 2 runs and 1 pass, the guard flags the repeat once, and the FLAKE line answers it.
 
 ## Live guard
 

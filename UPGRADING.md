@@ -4,7 +4,7 @@ What installs and active runs must do for each release, newest first. What chang
 
 ## Unreleased
 
-- **Change-sized test tier:** nothing breaks. To get the time back, name a scoped form of your project's merge gate in its rules (for example a flag that runs only the steps reaching the changed area and falls back to the full run for shared code). Without one, a small run still runs your gate as it is, once. Gate C now compares the receipt's `cmd` with the test map's gate command at every tier. Open runs keep their plan until they resume.
+- **Change-sized test tier:** nothing breaks. To get the time back, name a scoped form of your project's merge gate in its rules (for example a flag that runs only the steps reaching the changed area and falls back to the full run for shared code). Without one, a small run still runs your gate as it is, once. Gate C now compares the receipt's `cmd` with the test map's gate command at every tier. A gate that fails resumes from the failed step (give your gate a resume form, such as `--from <step>`); a timing test that passes alone twice is recorded as a flake with its numbers and the owner gets a ticket. Open runs keep their plan until they resume.
 
 ## 0.8.15
 
