@@ -54,7 +54,7 @@ The plan's test map says `Tier: small` (`get-ready-to-code`). Medium and large r
 
 ## Live guard
 
-No `factory` guard: one step per turn. Load its skill fresh (same skill: reread its section; steps 6 and 8: only the sections they name), do that step's work, read, search or run fresh, update run file, then load `stop-check` and post its block or todo line as last message, end turn. Any stop, even a wait, spends it.
+No `factory` guard: one step per turn. Load its skill fresh (same skill: reread its section; steps 6 and 8: only the sections they name), do that step's work, read, search or run fresh, update run file, load `stop-check` right before the block or todo line. Any stop, even a wait, spends it.
 
 - Check asked: in run's folder, `sh "${CLAUDE_SKILL_DIR}/scripts/run-guard.sh" check ${CLAUDE_SESSION_ID}`, do what it prints. To stop, set `Waiting:`, then quote its `may stop` line, only then.
 - End turns on a block or todo line, each number once: else run ends. Step 5 takes one todo per turn.

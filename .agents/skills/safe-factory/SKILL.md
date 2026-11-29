@@ -77,7 +77,7 @@ Load  before █████ 800 ms
 
 ## Steps
 
-`factory guard step <n>` runs (PATH or packaged launcher): [coded run](references/coded-run.md) replaces this paragraph. Else the [live guard](references/run-cases.md#live-guard).
+`factory guard step <n>` runs (PATH or packaged launcher): [coded run](references/coded-run.md) replaces this paragraph. Else the [live guard](references/run-cases.md#live-guard): one step per turn; update run file, then load `stop-check` and post its block or todo line as last message, end turn.
 
 Each step ends with its block: post full block as own chat message opening with its heading (never summary, never only a file or tool output; coded run: piped once, one progress line in chat). Fold in any owner reply before next step reads it. Ticket gets a comment only on status change (steps 0, 5, 7, 8) or relay, linking run file's blocks.
 
