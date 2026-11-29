@@ -31,7 +31,7 @@ The owner asking for the full suite, or naming an MVP or production slice, makes
 
 ## Record
 
-Small: the test map names R's units, each unit's test command, the S3 areas with their guard tests, and one gate command: R's tests plus the project's gate in the scoped form its rules name (else the gate as it is). Medium and large: as before.
+Small: the test map names R's units, each unit's test command, the S3 areas with their guard tests, and one gate command: R's tests plus the project's gate in the scoped form its rules name (else the gate as it is; a gate that already runs R's tests is the gate command alone). Medium and large: as before.
 
 ## Bumps
 
