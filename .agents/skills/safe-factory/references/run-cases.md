@@ -45,7 +45,7 @@ Step 1 finds no `.factory/guard/state` on a host with hooks: `safe-factory Resum
 The plan's test map says `Tier: small` (`get-ready-to-code`). Medium and large run every rule as written. A small run changes these:
 
 - **Step 6 tests:** the test map's gate command, once on the final head. The project's gate is part of it in its scoped form; no scoped form: the gate as it is.
-- **Step 6 real use:** the changed behaviour once through its real entry (command, request, live test). One capture of the changed state only when the diff changes what a user sees or hears. No regression set, other screens, roast or scans, except a scan for a dependency or server the diff touched.
+- **Step 6 real use:** the changed behaviour once through its real entry (command, request, live test). One capture of the changed state, by the UI-check delegate, only when the diff changes what a user sees or hears; else no delegate. No regression set, other screens, roast or scans, except a scan for a dependency or server the diff touched.
 - **Step 6 review:** no lens analysts. The step-8 reviewer covers the diff, its consumers and every lens that applies; its brief names the test map's guard areas.
 - **Proof list:** one id per changed behaviour, its After the command output or the one capture. A touched journey whose surface did not change is no id.
 - **Receipt:** run the gate command as `factory receipt run --suite full -- <gate command>`. Gate C and the step-8 reviewer compare the receipt's `cmd` with the test map's gate command.
