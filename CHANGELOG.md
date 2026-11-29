@@ -8,7 +8,7 @@ The public surface is the skill names, the run file format, and the hook scripts
 
 ### Added
 
-- Add a change-sized test tier: a small change runs the tests that reach it, one real use and one review, not the full suite, lens agents or journey captures ([#378])
+- Add a change-sized test tier: a small change runs its reach tests, the project's gate, one real use and one review, with no lens agents or journey captures ([#378])
 
 ## [0.8.15] - 2026-11-28
 
