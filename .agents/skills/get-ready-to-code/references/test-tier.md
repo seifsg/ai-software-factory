@@ -1,0 +1,42 @@
+# Test tier
+
+The diff sizes the run's testing, proof and review. Part A item 6 records `Tier: small|medium|large` in the test map with the outputs below; later steps derive it again from the real diff. Medium and large keep every rule as written; only small changes the run.
+
+Contents: derive, tiers, record, bumps.
+
+## Derive
+
+Run these on the planned files, then on the final diff. Record the outputs, not only the verdict.
+
+1. Changed files: `git diff --stat <base>`. Units: the project's packages, crates or top-level source folders.
+2. Changed public items: exports, signatures, routes, commands, config keys, schemas, stored or wire formats (the language's tool, else `git diff` and search).
+3. Consumers of each: the project's reverse-dependency tool (`cargo tree -i`, `pnpm why`, import search), else a search for the name. Reach set R = changed units plus the units of their consumers.
+4. Tests that reach R: the project's command per unit. Name the test that covers each changed function.
+
+## Tiers
+
+| Tier | Facts |
+|---|---|
+| small | every S1 to S5 holds |
+| medium | not small, R under half the project's units, no shared contract changed |
+| large | otherwise: R at half or more of the units, or a shared contract, schema, dependency, build or toolchain file changed |
+
+- **S1 Reach:** R is under half the project's units and holds no unit the project calls shared or core.
+- **S2 No shared contract:** no changed public item has a consumer outside R; no schema, migration, stored or wire format, config format, generated file, dependency, lockfile, build, CI or toolchain file changed.
+- **S3 Guards stay:** a diff in money, authentication, authorization, security, privacy, personal data or stored data runs the tests that guard that area (they are in R). None exist: not small.
+- **S4 Tested:** a test in R reaches every changed non-test function. A changed function with none gets a todo that adds its test first.
+- **S5 Size:** at most 10 changed non-test source files and 800 changed lines outside tests, docs and specs; no public file moved or deleted.
+
+The owner asking for the full suite makes the run large.
+
+## Record
+
+Small: the test map names R's units, each unit's test command, the S3 areas with their guard tests, and one gate command: R's tests plus the project's gate in the scoped form its rules name (else the gate as it is). Medium and large: as before.
+
+## Bumps
+
+The tier only moves up. It rises when:
+
+- a fix round breaks an S1 to S5 limit;
+- a test fails outside R, or a review finds a consumer outside R;
+- an S3 area has no guard test in the map.

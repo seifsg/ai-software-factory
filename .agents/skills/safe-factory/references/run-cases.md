@@ -40,6 +40,26 @@ Update notice, new run: before the run file, tell owner, link what's new, ask up
 
 Step 1 finds no `.factory/guard/state` on a host with hooks: `safe-factory Resume <run folder>` in a fresh session, then stop; still none: `Waiting: owner:` with the cause.
 
+## Small tier
+
+The plan's test map says `Tier: small` (`get-ready-to-code`). Medium and large run every rule as written. A small run changes these:
+
+- **Step 6 tests:** the test map's gate command, once on the final head. The project's gate is part of it in its scoped form; no scoped form: the gate as it is.
+- **Step 6 real use:** the changed behaviour once through its real entry (command, request, live test). One capture of the changed state only when the diff changes what a user sees or hears. No regression set, other screens, roast or scans, except a scan for a dependency or server the diff touched.
+- **Step 6 review:** no lens analysts. The step-8 reviewer covers the diff, its consumers and every lens that applies; its brief names the test map's guard areas.
+- **Proof list:** one id per changed behaviour, its After the command output or the one capture. A touched journey whose surface did not change is no id.
+- **Receipt:** run the gate command as `factory receipt run --suite full -- <gate command>`. Gate C and the step-8 reviewer compare the receipt's `cmd` with the test map's gate command.
+- **Bump:** say it in the next block and run the higher tier's rules once on the final head.
+- **Audit:** the step-8 reviewer derives the tier again on the PR diff with its own commands (`get-ready-to-code`) and compares it with the plan's tier and the receipt. Any difference is a finding and the run is medium. A reviewer who thinks a medium run is small writes a note, never a lower tier.
+
+## Live guard
+
+No `factory` guard: one step per turn. Load its skill fresh (same skill: reread its section; steps 6 and 8: only the sections they name), do that step's work, read, search or run fresh, update run file, then load `stop-check` and post its block or todo line as last message, end turn. Any stop, even a wait, spends it.
+
+- Check asked: in run's folder, `sh "${CLAUDE_SKILL_DIR}/scripts/run-guard.sh" check ${CLAUDE_SESSION_ID}`, do what it prints. To stop, set `Waiting:`, then quote its `may stop` line, only then.
+- End turns on a block or todo line, each number once: else run ends. Step 5 takes one todo per turn.
+- Host with no Stop hook: Fast chains steps in one turn, never ending one open with `Waiting: none`; Safe ends each with `Say go for step <n>`.
+
 ## Hooks
 
 Both use `scripts/run-guard.sh` on this session's run: its binding, nearest in its checkout, then its step block's `Workspace`. Ignored: untouched 12 hours (Stop), `Status: stopped`, finished (step 8, gates A-C and review proven). State: `.factory/guard/`, never edit.
