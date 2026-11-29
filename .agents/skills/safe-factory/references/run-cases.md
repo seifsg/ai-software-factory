@@ -59,9 +59,9 @@ A gate step fails on the final candidate. Never record a failed step as passed.
 
 1. Rerun only the failing test alone (the project's single-test form), twice for a timing, CPU or memory budget assertion.
 2. It fails alone: a real failure. Fix it; the fix is a new tree and the gate runs from step 1.
-3. A budget assertion passes alone twice and the tree is unchanged: a flake. Resume the gate from the failed step with the project's resume form; steps before it keep their PASS, the failed step reruns whole and must pass.
+3. A budget assertion passes alone twice and the tree is unchanged: a flake. Resume the gate from the failed step with the project's resume form; steps before it keep their PASS, the failed step reruns whole and must succeed.
 4. Any other test that passes alone is not a flake: a real failure of unknown cause, handled by the second-failure rule.
-5. After a flake, record `FLAKE <test> <value> vs <limit>, alone <values>` in the Verify block and file a ticket for the test in the owner's tracker. Write the receipt with `factory receipt write --cmd "<gate command> (resumed --from <n>)" --exit 0 --log <log>`: it counts 2 runs and 1 pass, the guard flags the repeat once, and the FLAKE line answers it.
+5. After a flake, record `FLAKE <test> <value> vs <limit>, alone <values>` in the Verify block and file a ticket for the test in the owner's tracker. Write the receipt with `factory receipt write --cmd "<gate command> (resumed --from <n>)" --exit 0 --log <log>`: it counts 2 runs and 1 passing run, the guard flags the repeat once, and the FLAKE line answers it.
 
 ## Live guard
 
