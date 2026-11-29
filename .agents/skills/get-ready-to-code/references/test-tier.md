@@ -21,7 +21,7 @@ Run these on the planned files, then on the final diff. Record the outputs, not 
 | medium | not small, R under half the project's units, no shared contract changed |
 | large | otherwise: R at half or more of the units, or a shared contract, schema, dependency, build or toolchain file changed |
 
-- **S1 Reach:** R is under half the project's units and holds no unit the project calls shared or core.
+- **S1 Reach:** R is under half the project's units, and no changed non-test file sits in a unit the project calls shared or core (such a unit in R only as a consumer, or with a changed test, is fine).
 - **S2 No shared contract:** no changed public item has a consumer outside R; no schema, migration, stored or wire format, config format, generated file, dependency, lockfile, build, CI or toolchain file changed.
 - **S3 Guards stay:** a diff in money, authentication, authorization, security, privacy, personal data or stored data runs the tests that guard that area (they are in R). None exist: not small.
 - **S4 Tested:** a test in R reaches every changed non-test function. A changed function with none gets a todo that adds its test first.

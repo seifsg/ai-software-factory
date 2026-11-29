@@ -2,6 +2,10 @@
 
 What installs and active runs must do for each release, newest first. What changed: [CHANGELOG.md](CHANGELOG.md).
 
+## Unreleased
+
+- **Change-sized test tier:** nothing breaks. To get the time back, name a scoped form of your project's merge gate in its rules (for example a flag that runs only the steps reaching the changed area and falls back to the full run for shared code). Without one, a small run still runs your gate as it is, once. Open runs keep their plan until they resume.
+
 ## 0.8.15
 
 - **Time blocks:** nothing to do. Runs now write `.factory/guard/time.jsonl` and a `## Factory runs` section in the project's `.factory/bench.md`; a hand-kept bench file keeps every other line. A turn can no longer end on a live `factory receipt start` suite: wait in a call (`factory receipt check --wait 540`) or run the suite as a host background job.

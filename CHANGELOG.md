@@ -6,6 +6,10 @@ The public surface is the skill names, the run file format, and the hook scripts
 
 ## [Unreleased]
 
+### Added
+
+- Add a change-sized test tier: a small change runs the tests that reach it, one real use and one review, not the full suite, lens agents or journey captures ([#378])
+
 ## [0.8.15] - 2026-11-28
 
 ### Added
@@ -592,3 +596,4 @@ Retains the delivery improvements listed under 1.1.0 below. That immutable tag p
 [#368]: https://github.com/seifsg/ai-software-factory/pull/368
 [#362]: https://github.com/seifsg/ai-software-factory/pull/362
 [#365]: https://github.com/seifsg/ai-software-factory/pull/365
+[#378]: https://github.com/seifsg/ai-software-factory/pull/378
