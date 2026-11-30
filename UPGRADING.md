@@ -4,6 +4,7 @@ What installs and active runs must do for each release, newest first. What chang
 
 ## Unreleased
 
+- **Early stage (opt-in):** nothing changes until you add the line `Factory stage: early` (with the date and your words) to your project rules file. Then runs skip per-PR proof, review and Gates B and C, and merge their own PR; you or the coordinating session open one pooled test round on the merged head, and each run tests and fixes only its own part (3 rounds, then you decide). Release, deploy, spend, real-data migrations and edits to that line stay yours. Remove the line to return to the normal rules.
 - **Change-sized test tier:** nothing breaks. To get the time back, name a scoped form of your project's merge gate in its rules (for example a flag that runs only the steps reaching the changed area and falls back to the full run for shared code). Without one, a small run still runs your gate as it is, once. Gate C now compares the receipt's `cmd` with the test map's gate command at every tier. A gate that fails resumes from the failed step (give your gate a resume form, such as `--from <step>`); a timing test that passes alone twice is recorded as a flake with its numbers and logs, the gate resumes once, and the owner gets a ticket. Open runs keep their plan until they resume.
 
 ## 0.8.15

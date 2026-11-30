@@ -8,6 +8,7 @@ The public surface is the skill names, the run file format, and the hook scripts
 
 ### Added
 
+- Add an owner-set early stage: a project that opts in lets runs merge straight to the default branch and test the merged result once, pooled, each run its own part ([#382])
 - Let a failed gate resume from the failed step after the failing test is rerun alone, and stop a small change's review at one round plus a delta check ([#380])
 - Add a change-sized test tier: a small change runs its reach tests, the project's gate, one real use and one review, with no lens agents or journey captures ([#378])
 

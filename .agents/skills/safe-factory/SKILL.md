@@ -115,7 +115,7 @@ After steps 3, 6 and 8, start the [checker](references/checker.md): fresh, light
 ## Every mode
 
 - Repair findings: `deep-review`'s worth-it rounds; loops: [review loops](references/run-cases.md#review-loops).
-- Run file shows `Night:`: [night mode](references/night.md) rules.
+- Run file shows `Night:`: [night mode](references/night.md) rules. Project rules show `Factory stage: early`: [early stage](references/early-stage.md).
 - Released app or release policy: [app releases](references/app-releases.md).
 - Effort on confirmed work only. Primary platform first (existing app: the platform it mainly targets; else a web app means desktop, a mobile app means phone): verify, fix, polish. Secondary: after owner confirms primary; until then the PR names it pending, never a blocking UNKNOWN.
 - Backlog: `ticketing` moves tickets through statuses and logs changes. Deferred work appends to the epic's one open follow-ups ticket in Backlog.
