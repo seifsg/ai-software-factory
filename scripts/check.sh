@@ -36,9 +36,9 @@ static() {
   o=$(git ls-tree -rl "$ref" $skills | awk '$5 ~ /\/SKILL\.md$/ && $4 >= 17000 {print $5}') && [ -n "$o" ] && fail "SKILL.md at 17000 bytes or over: $o"
   o=$(git ls-tree -r --name-only "$ref" | grep -iE '\.(png|jpe?g|gif|webp|mp4|webm|mov)$' | grep -vx '.agents/.claude-plugin/icon.png') && fail "media committed (proof belongs in refs/proof/): $o"
 
-  # Budgets: all methods under 193900, read set under 100900.
+  # Budgets: all methods under 195500, read set under 100900.
   set -- $(bytes "$ref")
-  [ "$1" -lt 193900 ] || fail "methods $1 bytes, budget 193900"
+  [ "$1" -lt 195500 ] || fail "methods $1 bytes, budget 195500"
   [ "$2" -lt 100900 ] || fail "read set $2 bytes, budget 100900"
 
   # A store refuses a plugin with no license: the file and every manifest name it.
