@@ -8,7 +8,7 @@ A receipt proves a test suite passed on an exact tree. The guard reads receipts 
 
 ```text
 factory-receipt 1
-suite full                 `full` = the project's full suite; any other name for a narrower suite
+suite full                 `full` = the run's gate suite: the project's full suite, or at a small tier its test map's gate command; any other name for a narrower suite
 tree <sha>                 the work tree: tracked and untracked files, .factory/ left out
 head <sha>                 HEAD when the suite started
 clean yes                  yes when tree equals HEAD's tree
@@ -42,7 +42,7 @@ Readers ignore lines they do not know, so a writer may add its own (the pro gate
 
 ## What the guard accepts
 
-Gate B can pass while the suite runs. Gate C and the final review stand only with a receipt where `suite` is `full`, `result` is `PASS`, and `tree` equals the tree of the commit the gate line names (`@<sha>`); Gate C, on the final head, only with one whose `passes` is 1: the full suite passes once per run. The Stop hook flags, once, each tree whose receipt counts a second run, failed or not. Reviewers and checkers read receipts and never run the suite. A receipt whose `head` starts with that sha and says `clean yes` matches without reading Git objects. An owner's waiver needs no receipt. `factory receipt check [--commit <sha>] [--wait <secs>]` prints the receipt the guard would use, or why there is none; `--wait` keeps checking inside the call until one lands. A PASS receipt with `inert` lines also stands for a later tree whose change from its own touches only paths those globs match (read from Git); `receipt check` names it as carried ([parallel runs](parallel-runs.md)).
+Gate B can pass while the suite runs. Gate C and the final review stand only with a receipt where `suite` is `full`, `result` is `PASS`, and `tree` equals the tree of the commit the gate line names (`@<sha>`); Gate C, on the final head, only with one whose `passes` is 1: the full suite passes once per run. The Stop hook flags, once, each tree whose receipt counts a second run, failed or not. Reviewers and checkers read receipts and never run the suite. At every tier Gate C and the final review also compare the receipt's `cmd` with the test map's gate command (medium and large: the full-suite command; small: see [test tier](../.agents/skills/get-ready-to-code/references/test-tier.md)): the guard itself reads only `suite`, `tree` and `result`. A receipt whose `head` starts with that sha and says `clean yes` matches without reading Git objects. An owner's waiver needs no receipt. `factory receipt check [--commit <sha>] [--wait <secs>]` prints the receipt the guard would use, or why there is none; `--wait` keeps checking inside the call until one lands. A PASS receipt with `inert` lines also stands for a later tree whose change from its own touches only paths those globs match (read from Git); `receipt check` names it as carried ([parallel runs](parallel-runs.md)).
 
 A file that is untracked but not ignored is part of `tree`: commit or ignore it before the suite runs, or the receipt will not match the commit.
 

@@ -146,6 +146,7 @@ Lenses may run as isolated parallel reviewers. Give each: scope, baseline, raw e
 - Update to reviewed change: review delta and its consumers; carry unresolved earlier findings. Do not re-audit accepted code.
 - Repeat checks only for changed code or inputs, failures or unresolved concerns.
 - State exact verdict scope. Narrow review never approves an unreviewed whole.
+- Test map `Tier: small` (`get-ready-to-code`): the bounded-fix reviewer also covers every applicable lens, security and privacy included, so no per-lens agents; its brief names the guard areas.
 
 ### Findings
 
@@ -189,10 +190,11 @@ Disposition decides the gate: `blocking`, `before-exposure` or `accepted-deferra
 
 In a factory run this is step 6, Verify. Web UI: the main agent also runs `factory roast <app URL> <proof folder>/roast` in the background (the other vendor's CLI as worst user); its in-scope BLOCKER and MAJOR findings join the fix round. The block `## 6 Verify` holds:
 
-- [ ] Every requested journey used through real controls, with observed results
-- [ ] compliance, change-guard when existing code, contracts or data changed, and each other lens run, each named with its verdict and a findings table only where it has findings, e.g. `**compliance:** no findings · PASS`
+- [ ] Every requested journey used through real controls, with observed results (small tier: the changed behaviour once through its real entry)
+- [ ] compliance, change-guard when existing code, contracts or data changed, and each other lens run, each named with its verdict (small tier: the one reviewer's) and a findings table only where it has findings, e.g. `**compliance:** no findings · PASS`
 - [ ] An `after-<id>` file for every proof-list id, same ids as Before, valid on the final head by `how-to-make-a-pr`'s After rule; a full-suite id is that final run
+- [ ] Tier derived again on the final diff (`get-ready-to-code`), outputs named, equal to the plan's or higher
 - [ ] UI check (new UI): analyst misses vs step 2 look + refs, primary platform; else `existing` or `no UI`
 - [ ] Roast (web UI): its result line or `SKIP <reason>`; else `no web UI`
-- [ ] Full suite started in the background after every fix-set landed; final head, command and log path. Gate C checks the single passing receipt.
+- [ ] Full suite (small tier: the test map's gate command) started in the background after every fix-set landed; final head, command and log path. Gate C checks the single passing receipt.
 - [ ] The verdict; blocking findings fixed through the build loop before the gate

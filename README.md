@@ -77,7 +77,7 @@ safe-factory Resume [absolute project directory].
 | 3 Plan | `get-ready-to-code` | files, critique, phases, todos, proof list, test map, then **Gate A** |
 | 4 Before | `how-to-make-a-pr` | Before screenshots and outputs, saved before the first edit |
 | 5 Build | `get-ready-to-code` | one line per todo, through the 0–4 loop |
-| 6 Verify | `deep-review` | findings, UI pass, worst-user roast (web), one full suite run, After captures, then **Gate B** |
+| 6 Verify | `deep-review` | findings, UI pass, worst-user roast (web), one full suite run (a small change: its tests, one real use and one review), After captures, then **Gate B** |
 | 7 PR | `how-to-make-a-pr` | draft PR with Before/After pairs |
 | 8 Review | `how-to-review-a-pr` | a fresh agent's verdict, then **Gate C** |
 
