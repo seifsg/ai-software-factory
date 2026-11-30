@@ -599,4 +599,5 @@ Retains the delivery improvements listed under 1.1.0 below. That immutable tag p
 [#362]: https://github.com/seifsg/ai-software-factory/pull/362
 [#365]: https://github.com/seifsg/ai-software-factory/pull/365
 [#378]: https://github.com/seifsg/ai-software-factory/pull/378
+[#382]: https://github.com/seifsg/ai-software-factory/pull/382
 [#380]: https://github.com/seifsg/ai-software-factory/pull/380
