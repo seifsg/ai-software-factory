@@ -36,7 +36,7 @@ Gate C's list, besides `## 7 PR`:
 - [ ] `## 8 Review` holds the reviewer's verdict, or its cap line, on the PR's current head
 - [ ] Every After file valid on the final head by `how-to-make-a-pr`'s After rule
 - [ ] Each `(ask)` criterion answered: its answer or link in `## 8 Review` or the PR body
-- [ ] One passing full-suite receipt for the final head's tree (no `factory`: the run's log naming it); its `cmd` is the test map's gate command (the full-suite command at medium and large)
+- [ ] One passing full-suite receipt for the final head's tree (no `factory`: the run's log naming it); its `cmd` is the test map's gate command (the full-suite command at medium and large; a resumed gate: that command with its `--from <n>`, only with the FLAKE line, its ticket link, 2 runs and 1 passing run in the receipt, both logs)
 - [ ] `## 8 Review` has `Left running:` as its last line before any Gate C line, with each item's stop command, or `none`
 
 ## Handback
