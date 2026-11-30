@@ -26,7 +26,7 @@ Round 2 on: recheck only MISSING lines of round 1's handback; the rest stay met.
 | B | 4–6 | `how-to-make-a-pr` (Before proof), `get-ready-to-code` (0–4 loop), `deep-review` |
 | C | 7–8, the PR | `how-to-make-a-pr` (`## 7 PR`), plus the list below |
 
-`## 7 PR` `local only ("<owner's words>") @<sha>` with `git remote` empty: PR lines lapse, and so do `## 8 Review`'s PR card and comment lines and this list's PR-body line. `Skipped by owner ("<their words>")` meets its step's lines. Not at night. An early-stage run ([early stage](early-stage.md)) skips steps 4, 6 and 8 and waives Gates B and C; each such line meets its step only when the quoted rules-file line exists, and its PR is merged with a scan result in step 7.
+`## 7 PR` `local only ("<owner's words>") @<sha>` with `git remote` empty: PR lines lapse, and so do `## 8 Review`'s PR card and comment lines and this list's PR-body line. `Skipped by owner ("<their words>")` meets its step's lines. Not at night. An early-stage run ([early stage](early-stage.md)) skips steps 4, 6 and 8 and waives Gates B and C (no checker runs for them); a skipped step meets its lines only when the quoted rules-file line exists and its step 7 block holds the merge commit and a scan result.
 
 Gate C's list, besides `## 7 PR`:
 
